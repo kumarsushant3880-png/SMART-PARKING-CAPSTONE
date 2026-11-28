@@ -6,7 +6,7 @@ React + Vite customer website for the existing Smart Parking API. The frontend c
 
 - Node.js 20+ and npm
 - MySQL 8.0 running, with the existing `smart_parking_capstone` database
-- Backend `.env` configured and the Express API reachable at `http://localhost:5000`
+- Express API reachable at the hosted Render address or your local development server
 
 ## Install and configure
 
@@ -18,13 +18,15 @@ npm install
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-The default `.env.example` points at `http://localhost:5000/api`. Edit `frontend/.env` only if the backend uses another address:
+The project defaults to the hosted Render API. Edit `frontend/.env` only if you want to use a different backend address:
 
 ```dotenv
-VITE_API_BASE_URL=http://localhost:5000/api
+VITE_API_BASE_URL=https://smart-parking-capstone-ooez.onrender.com/api
 ```
 
-Vite exposes variables prefixed with `VITE_` to browser code, so put only the public API base URL there—never passwords, JWT secrets, or database credentials. Restart Vite after changing `.env`.
+For a local backend, use `VITE_API_BASE_URL=http://localhost:5000/api`. Vite exposes variables prefixed with `VITE_` to browser code, so put only the public API base URL there—never passwords, JWT secrets, or database credentials. Restart Vite after changing `.env` and rebuild/redeploy the frontend after changing the production value.
+
+The hosted API health check is `https://smart-parking-capstone-ooez.onrender.com/api/health`. If it returns HTTP 503, check the Render service logs and its database environment/network settings; the frontend URL can be correct while the API cannot connect to MySQL.
 
 ## Start the full project in VS Code
 

@@ -164,3 +164,6 @@ Customer registration/login, customer vehicle operations, zone/slot reads, reser
 ### Slot availability endpoint
 
 `GET /api/parking-availability` requires a customer JWT. Optional `start_at` and `end_at` query parameters must be supplied together as ISO timestamps; the response reports per-zone `total_active_slots` and `available_slots` after checking all active reservations globally. Without parameters it reports availability for the next hour. The query reads the existing `parking_zones`, `parking_slots`, and `reservations` tables and does not change the schema.
+## Hosted Render API
+
+The deployed API base URL is `https://smart-parking-capstone-ooez.onrender.com/api`; its health check is `https://smart-parking-capstone-ooez.onrender.com/api/health`. The React frontend uses this as its default API base. Keep local `.env` configuration private. When deploying the frontend, add its exact public origin to the Render `CORS_ORIGINS` environment variable, then redeploy the backend. A successful health check should return HTTP 200 with `status: ok` and `database: connected`.
